@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>مباحث ویژه1-ستایش مختاری</title>
+
+    <style>
+
+        @font-face {
+            font-family: IranianSans;
+            src: url('fonts/Iranian Sans.ttf') format('truetype');
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            direction: rtl;
+            font-family: IranianSans, Tahoma, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #869eeb;
+            color: white;
+            padding: 22px;
+        }
+
+        header h1 {
+            margin-top: 5px;
+        }
+
+        main {
+            padding: 25px;
+            min-height: 450px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* منوی اصلی */
+
+        .menu-container {
+            position: relative;
+            text-align: right;
+            margin: 10px 30px;
+        }
+
+        .menu-button {
+            background-color: #526da8;
+            color: white;
+            padding: 13px 25px;
+            font-size: 16px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .menu-button:hover {
+            background-color: #3e568b;
+        }
+
+        /* منوی کشویی افقی */
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: min(900px, calc(100vw - 40px));
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+            z-index: 10;
+            padding: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .dropdown.show {
+            display: flex;
+        }
+
+        .dropdown > button {
+            display: inline-block;
+            padding: 12px 17px;
+            margin: 5px;
+            background-color: white;
+            color: #52617d;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .dropdown > button:hover {
+            background-color: #e8efff;
+        }
+
+        /* زیرمنوی جلسه هفتم */
+
+        .submenu {
+            display: none;
+            flex-basis: 100%;
+            background-color: #edf2fc;
+            border-radius: 8px;
+            padding: 8px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .submenu.show {
+            display: flex;
+        }
+
+        .submenu button {
+            background-color: #dce7fa;
+            color: #40577f;
+            padding: 11px 18px;
+            margin: 5px;
+            font-size: 13px;
+        }
+
+        .submenu button:hover {
+            background-color: #c5d8f5;
+        }
+
+        /* کادر محتوا */
+
+        .content {
+            background-color: white;
+            padding: 30px;
+            margin: 25px auto;
+            max-width: 950px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .content h2 {
+            color: #526da8;
+        }
+
+        /* کادر نمایش کد */
+
+        pre {
+            direction: ltr;
+            text-align: left;
+            background-color: #e8efff;
+            color: #34415e;
+            padding: 25px;
+            width: 85%;
+            max-width: 700px;
+            margin: 20px auto;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #c5d5f5;
+            line-height: 1.8;
+            box-shadow: 0 3px 10px rgba(100,130,180,0.12);
+        }
+
+        /* جدول خروجی */
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px auto;
+            direction: rtl;
+        }
+
+        td, th {
+            border: 1px solid #999;
+            padding: 13px;
+        }
+
+        th {
+            background-color: #8fb8f1;
+            color: white;
+        }
+
+        /* پاورقی */
+
+        footer {
+            background-color: #8fb8f1;
+            color: white;
+            padding: 18px;
+        }
+
+        @media (max-width: 650px) {
+
+            main {
+                padding: 15px;
+            }
+
+            .menu-container {
+                margin: 10px;
+            }
+
+            .dropdown {
+                width: calc(100vw - 40px);
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            pre {
+                width: 100%;
+                padding: 15px;
+            }
+
+            table {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>مباحث ویژه1 - ستایش مختاری</h1>
+    <p>WELCOME</p>
+</header>
+
+<main>
+
+    <!-- منوی جلسات -->
+
+    <div class="menu-container">
+
+        <button class="menu-button" onclick="menu()">
+            ☰ Menu
+        </button>
+
+        <div class="dropdown" id="sessions">
+
+            <button onclick="showHome()">صفحه اصلی</button>
+
+            <button onclick="showLesson(1)">جلسه اول</button>
+            <button onclick="showLesson(2)">جلسه دوم</button>
+            <button onclick="showLesson(3)">جلسه سوم</button>
+            <button onclick="showLesson(4)">جلسه چهارم</button>
+            <button onclick="showLesson(5)">جلسه پنجم</button>
+            <button onclick="showLesson(6)">جلسه ششم</button>
+
+            <button onclick="showLesson(7)">جلسه هفتم ▼</button>
+
+            <!-- زیرمنوی جلسه هفتم -->
+
+            <div class="submenu" id="examples">
+
+                <button onclick="showExample(1)">
+                    آرایه چندبعدی
+                </button>
+
+                <button onclick="showExample(2)">
+                    آرایه انجمنی مثال 2
+                </button>
+
+                <button onclick="showExample(3)">
+                    آرایه انجمنی مثال 3
+                </button>
+
+            </div>
+
+            <button onclick="showLesson(8)">جلسه هشتم</button>
+            <button onclick="showLesson(9)">جلسه نهم</button>
+
+        </div>
+
+    </div>
+
+    <!-- محتوای صفحه -->
+
+    <div class="content" id="content">
+
+        <h2>صفحه اصلی</h2>
+
+        <p>برای مشاهده مطالب، جلسه هفتم را انتخاب کنید.</p>
+
+    </div>
+
+</main>
+
+<footer>
+    By Setayesh Mokhtari
+</footer>
+
+<script>
+
+// باز و بسته کردن منوی اصلی
+
+function menu() {
+
+    let sessions = document.getElementById("sessions");
+    let examples = document.getElementById("examples");
+
+    sessions.classList.toggle("show");
+    examples.classList.remove("show");
+
+}
+
+// انتخاب جلسات
+
+function showLesson(number) {
+
+    let examples = document.getElementById("examples");
+
+    if (number == 7) {
+
+        examples.classList.toggle("show");
+
+    } else {
+
+        document.getElementById("sessions").classList.remove("show");
+        examples.classList.remove("show");
+
+        document.getElementById("content").innerHTML = `
+            <h2>جلسه ${number}</h2>
+            <p>مطالب این جلسه هنوز اضافه نشده است.</p>
+        `;
+
+    }
+
+}
+
+// صفحه اصلی
+
+function showHome() {
+
+    document.getElementById("sessions").classList.remove("show");
+    document.getElementById("examples").classList.remove("show");
+
+    document.getElementById("content").innerHTML = `
+        <h2>صفحه اصلی</h2>
+        <p>برای مشاهده مطالب، جلسه هفتم را انتخاب کنید.</p>
+    `;
+
+}
+
+// نمایش مثال ها
+
+function showExample(number) {
+
+    let content = document.getElementById("content");
+
+    document.getElementById("sessions").classList.remove("show");
+    document.getElementById("examples").classList.remove("show");
+
+    if (number == 1) {
+
+        content.innerHTML = `
+
+            <h2>آرایه چندبعدی</h2>
+
+            <h3>کد برنامه</h3>
+
+            <pre>
+&lt;?php
+
+$Departments = array(
+    "IT" => array("Setayesh", "Parastesh", "Sama"),
+    "Sales" => array("Erfan", "Shayesteh", "Sobhan"),
+    "Support" => array("Mahshad", "Ali", "Amir")
+);
+
+echo $Departments["IT"][0] . "&lt;br&gt;";
+echo $Departments["Sales"][1] . "&lt;br&gt;";
+echo $Departments["Support"][0];
+
+?&gt;
+            </pre>
+
+            <h3>خروجی برنامه</h3>
+
+            <table>
+<tr>
+                    <th>Name</th>
+                </tr>
+
+                <tr>
+                    <td>Setayesh</td>
+                </tr>
+
+                <tr>
+                    <td>Shayesteh</td>
+                </tr>
+
+                <tr>
+                    <td>Mahshad</td>
+                </tr>
+
+            </table>
+
+        `;
+
+    }
+
+    else if (number == 2) {
+
+        content.innerHTML = `
+
+            <h2>آرایه انجمنی مثال 2</h2>
+
+            <h3>کد برنامه</h3>
+
+            <pre>
+&lt;?php
+
+$Product = array(
+    "id" => 101,
+    "title" => "Laptop",
+    "price" => 25000000
+);
+
+echo $Product["id"] . "&lt;br&gt;";
+echo $Product["title"] . "&lt;br&gt;";
+echo $Product["price"];
+
+?&gt;
+            </pre>
+
+            <h3>خروجی برنامه</h3>
+
+            <table>
+
+                <tr>
+                    <th>مشخصات محصول</th>
+                    <th>مقدار</th>
+                </tr>
+
+                <tr>
+                    <td>شناسه</td>
+                    <td>101</td>
+                </tr>
+
+                <tr>
+                    <td>نام محصول</td>
+                    <td>Laptop</td>
+                </tr>
+
+                <tr>
+                    <td>قیمت</td>
+                    <td>25000000</td>
+                </tr>
+
+            </table>
+
+        `;
+
+    }
+
+    else if (number == 3) {
+
+        content.innerHTML = `
+
+            <h2>آرایه انجمنی مثال 3</h2>
+
+            <h3>کد برنامه</h3>
+
+            <pre>
+&lt;?php
+
+$cars = array(
+    "car1" => "Volvo",
+    "car2" => "BMW",
+    "car3" => "Toyota",
+    "car4" => "Benz",
+    "car5" => "Pride"
+);
+
+echo $cars["car1"] . "&lt;br&gt;";
+echo $cars["car2"] . "&lt;br&gt;";
+echo $cars["car3"] . "&lt;br&gt;";
+echo $cars["car4"] . "&lt;br&gt;";
+echo $cars["car5"];
+
+?&gt;
+            </pre>
+
+            <h3>خروجی برنامه</h3>
+
+            <table>
+
+                <tr>
+                    <th>ردیف</th>
+                    <th>CARS</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Volvo</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>BMW</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Toyota</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Benz</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Pride</td>
+                </tr>
+
+            </table>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
